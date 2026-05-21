@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>조건희 대표이사 - 디지털 명함</title>
+    
+    <!-- 카카오톡 공유 및 SEO를 위한 Open Graph 설정 -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="조건희 대표이사 디지털 명함">
+    <meta property="og:description" content="(주)에스앤뉴 | 친환경도로교통안전표지판, 산업용인버터, 판금가공">
+    <meta property="og:image" content="./og.png">
+    
+    <!-- 클래식하고 고급스러운 세리프 및 산세리프 구글 폰트 로드 -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Noto+Serif+KR:wght@300;400;600;700&family=Noto+Sans+KR:wght@300;400;500&display=swap" rel="stylesheet">
+
+    <style>
+        /* 변수 설정: 영국 왕실풍 프리미엄 컬러 팔레트 */
+        :root {
+            --bg-cream: #fbf9f4;       /* 연한 크림 베이지 (전체 배경) */
+            --card-white: #ffffff;     /* 깨끗한 화이트 (카드 내부) */
+            --royal-gold: #d4af37;     /* 클래식 샴페인 골드 */
+            --deep-navy: #1a2a3a;      /* 품격 있는 딥 네이비 (메인 텍스트) */
+            --dark-brown: #4a3b32;     /* 서브 텍스트용 다크 브라운 */
+            --soft-pink: #fbeee6;      /* 비디오 로딩 전 베이스 핑크 */
+            --shadow-subtle: rgba(212, 175, 55, 0.12); /* 은은한 골드빛 그림자 */
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: var(--bg-cream);
+            /* 은은한 고급 종이 질감을 주기 위한 미세한 선형 패턴 */
+            background-image: linear-gradient(rgba(244, 240, 230, 0.15) 1px, transparent 1px),
+                              linear-gradient(90deg, rgba(244, 240, 230, 0.15) 1px, transparent 1px);
+            background-size: 20px 20px;
+            font-family: 'Noto Sans KR', sans-serif;
+            color: var(--deep-navy);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px 15px;
+        }
+
+        /* 폰트 스타일 가이드 적용 */
+        .serif-kr {
+            font-family: 'Noto Serif KR', serif;
+        }
+        .serif-en {
+            font-family: 'Cinzel', serif;
+            letter-spacing: 0.05em;
+        }
+
+        /* 전체 화면 모바일 우선 세로형 레이아웃 및 데스크톱 제한 */
+        .card-container {
+            width: 100%;
+            max-width: 420px;
+            background-color: var(--card-white);
+            border-radius: 24px;
+            border: 1px solid rgba(214, 175, 55, 0.35); /* 얇은 골드 테두리 */
+            box-shadow: 0 15px 35px rgba(26, 42, 58, 0.05), 
+                        0 5px 15px var(--shadow-subtle);
+            overflow: hidden;
+            position: relative;
+            
+            /* 카드 진입 시 부드러운 오름차순 페이드인 효과 */
+            opacity: 0;
+            transform: translateY(20px);
+            animation: cardFadeIn 1.2s cubic-bezier(0.215, 0.610, 0.355, 1) forwards;
+        }
+
+        @keyframes cardFadeIn {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* 1. 상단 영상 영역 */
+        .video-wrapper {
+            position: relative;
+            width: 100%;
+            padding-top: 75%; /* 4:3 ~ 16:9 사이의 안정적인 세로형 카드 비율 가로 세로비 */
+            background-color: var(--soft-pink); /* 로딩전 핑크색 배경 */
+            overflow: hidden;
+            border-bottom: 1px solid rgba(214, 175, 55, 0.25);
+        }
+
+        .video-wrapper video {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            background-color: var(--bg-cream); /* 로딩 실패 시 대체 베이지 배경 */
+        }
+
+        /* 은은한 골드빛 반투명 오버레이 */
+        .video-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, rgba(251, 249, 244, 0.1), rgba(251, 249, 244, 0.3));
+            pointer-events: none;
+        }
+
+        /* 2. 프로필 사진 영역 */
+        .profile-container {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-top: -55px; /* 영상 영역과 고급스럽게 겹치도록 설정 */
+            z-index: 10;
+            padding: 0 24px;
+        }
+
+        .profile-img-box {
+            width: 110px;
+            height: 110px;
+            border-radius: 50%;
+            background-color: var(--card-white);
+            padding: 4px; /* 이중 테두리 효과를 위한 패딩 */
+            border: 2px solid var(--royal-gold);
+            box-shadow: 0 8px 20px rgba(26, 42, 58, 0.1);
+            overflow: hidden;
+        }
+
+        .profile-img-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+        }
+
+        /* 3. 이름 / 직함 영역 */
+        .identity-section {
+            text-align: center;
+            margin-top: 16px;
+            width: 100%;
+        }
+
+        .identity-section h1 {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--deep-navy);
+            letter-spacing: 0.05em;
+        }
+
+        .identity-section .eng-name {
+            font-size: 11px;
+            color: var(--royal-gold);
+            font-weight: 600;
+            margin-top: 2px;
+            text-transform: uppercase;
+        }
+
+        .identity-section .company-title {
+            font-size: 14px;
+            color: var(--dark-brown);
+            margin-top: 12px;
+            font-weight: 500;
+            letter-spacing: -0.02em;
+        }
+
+        /* 장식선 */
+        .decorative-divider {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 20px auto;
+            width: 60%;
+        }
+
+        .decorative-divider .line {
+            height: 1px;
+            flex: 1;
+            background: linear-gradient(to right, transparent, rgba(214, 175, 55, 0.6), transparent);
+        }
+
+        .decorative-divider .crown-icon {
+            margin: 0 10px;
+            color: var(--royal-gold);
+            display: flex;
+            align-items: center;
+        }
+
+        /* 4. 소개 문구 영역 */
+        .introduction-section {
+            padding: 0 24px;
+            margin-bottom: 24px;
+        }
+
+        .intro-box {
+            background-color: rgba(251, 249, 244, 0.7);
+            border: 1px dashed rgba(214, 175, 55, 0.4);
+            border-radius: 14px;
+            padding: 16px;
+            text-align: center;
+        }
+
+        .intro-box p {
+            font-size: 14px;
+            color: var(--deep-navy);
+            line-height: 1.7;
+            font-weight: 400;
+            word-break: keep-all;
+        }
+
+        /* 5. 전문 분야 태그 영역 */
+        .tags-section {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px;
+            padding: 0 24px;
+            margin-bottom: 28px;
+        }
+
+        .tag-pill {
+            font-size: 12px;
+            color: var(--dark-brown);
+            background-color: var(--card-white);
+            border: 1px solid rgba(214, 175, 55, 0.3);
+            padding: 6px 14px;
+            border-radius: 50px;
+            font-weight: 400;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.02);
+        }
+
+        /* 6. 연락 버튼 영역 */
+        .action-button-section {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            padding: 0 24px;
+            margin-bottom: 32px;
+        }
+
+        .btn-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .action-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 52px; /* 모바일 터치 최적화 높이 */
+            border-radius: 12px;
+            font-size: 14px;
+            font-weight: 500;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.02);
+        }
+
+        /* 기본 버튼 스타일: 크림&골드 라인 */
+        .btn-classic {
+            background-color: var(--card-white);
+            border: 1px solid var(--royal-gold);
+            color: var(--deep-navy);
+        }
+
+        .btn-classic:shadow {
+            background-color: var(--bg-cream);
+            transform: translateY(-1px);
+        }
+
+        /* 주요 강조 버튼 스타일: 프리미엄 딥 네이비 */
+        .btn-highlight {
+            background-color: var(--deep-navy);
+            border: 1px solid var(--deep-navy);
+            color: var(--card-white);
+        }
+
+        .btn-highlight:hover {
+            background-color: #243a50;
+            transform: translateY(-1px);
+            box-shadow: 0 6px 14px rgba(26, 42, 58, 0.15);
+        }
+
+        /* 7. 하단 영역 */
+        .footer-section {
+            text-align: center;
+            padding: 20px 24px;
+            background-color: rgba(251, 249, 244, 0.5);
+            border-top: 1px solid rgba(214, 175, 55, 0.15);
+        }
+
+        .footer-section .copyright {
+            font-size: 11px;
+            color: rgba(26, 42, 58, 0.5);
+            letter-spacing: 0.03em;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card-container">
+        
+        <!-- 1. 상단 영상 영역 -->
+        <div class="video-wrapper">
+            <video src="./video.mp4" autoplay muted loop playsinline></video>
+            <div class="video-overlay"></div>
+        </div>
+
+        <!-- 2. 프로필 사진 영역 -->
+        <div class="profile-container">
+            <div class="profile-img-box">
+                <!-- 지침에 따른 기본 .png 매핑 적용 -->
+                <img src="./myphoto.png" alt="조건희 대표이사 프로필">
+            </div>
+            
+            <!-- 3. 이름/직함 영역 -->
+            <div class="identity-section">
+                <h1 class="serif-kr">조건희</h1>
+                <div class="eng-name serif-en">CHO GEON HEE</div>
+                <div class="company-title serif-kr">
+                    <strong>(주)에스앤뉴</strong><br>대표이사 / 공학박사
+                </div>
+            </div>
+        </div>
+
+        <!-- 고급 장식선 (심플 왕관 모양의 가상 심볼 포함) -->
+        <div class="decorative-divider">
+            <span class="line"></span>
+            <span class="crown-icon">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M2 4l3 12h14l3-12-6 7-4-7-4 7-6-7z"/>
+                    <path d="M3 20h18"/>
+                </svg>
+            </span>
+            <span class="line"></span>
+        </div>
+
+        <!-- 4. 소개 문구 영역 -->
+        <div class="introduction-section">
+            <div class="intro-box">
+                <p class="serif-kr">
+                    친환경도로교통안전표지판 · 산업용인버터 · 판금가공
+                </p>
+            </div>
+        </div>
+
+        <!-- 5. 전문 분야 태그 영역 -->
+
+        <!-- 6. 연락 버튼 영역 (제공된 유효 정보 기반 매핑) -->
+        <div class="action-button-section">
+            <!-- 메인 강조 버튼: 홈페이지 방문 -->
+            <a href="https://snnew.co.kr" target="_blank" class="action-btn btn-highlight serif-kr">
+                웹사이트 방문하기
+            </a>
+            
+            <!-- 2열 그리드 배치: 전화 및 문자 -->
+            <div class="btn-grid">
+                <a href="tel:010-8587-9200" class="action-btn btn-classic serif-kr">
+                    전화하기
+                </a>
+                <a href="sms:010-8587-9200" class="action-btn btn-classic serif-kr">
+                    문자보내기
+                </a>
+            </div>
+            
+            <!-- 이메일 보내기 버튼 -->
+            <a href="mailto:cmceo1@empas.com" class="action-btn btn-classic serif-kr">
+                이메일 보내기
+            </a>
+        </div>
+
+        <!-- 7. 하단 영역 -->
+        <div class="footer-section">
+            <div class="copyright serif-en">
+                &copy; (주)에스앤뉴. All rights reserved.
+            </div>
+        </div>
+
+    </div>
+
+</body>
+</html>
